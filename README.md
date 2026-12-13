@@ -8,6 +8,17 @@ Bot müraciəti PostgreSQL-də saxlayır, sonra cavab verir. Məsələn, “Kart
 
 **Demo vəziyyəti** — Telegram Trigger yayımlanıb və Telegram müvəqqəti HTTPS webhook-u qeydiyyata alıb. Gemma 4, PostgreSQL və Frankfurter yerli n8n sınağında ardıcıl işləyib. Botun işləməsi üçün n8n, Ollama, PostgreSQL və tunel açıq qalmalıdır. Öz quraşdırmanda aşağıdakı addımları izlə.
 
+## Demo və təhvil
+
+Canlı demo üçün [@drize_bot](https://t.me/drize_bot) çatını aç və Start düyməsini bas. Ödəniş qolunu yoxlamaq üçün “Kartımdan iki dəfə pul çıxılıb” yaz. Gözlənilən cavabda müraciət nömrəsi, Frankfurter məzənnəsi və məzənnənin tarixi görünür.
+
+- [Aktiv n8n canvas-ının tam ekran görüntüsü](canvas-live.png)
+- [n8n-in Export JSON əmri ilə endirilmiş Docker workflow-u](Telegram-Support.json)
+- [Canlı və lokal sınaq qeydləri](CHECKS.md)
+- [PostgreSQL sxemi](schema.sql) və [Docker Compose](compose.yaml)
+
+Əl ilə qurma şərtini yerinə yetirmək üçün aşağıdakı cədvələ əsasən node-ları n8n-də ayrı-ayrılıqda əlavə et və bağla. Öz canvas şəklini və ixracını təhvil ver. Repo private olduğu müddətdə müəllimə baxış icazəsi vermək lazımdır.
+
 ## Lokal quraşdırma
 
 1. Telegram-da rəsmi [@BotFather](https://t.me/BotFather) çatında `/newbot` yaz. Ad və sonu `bot` ilə bitən unikal istifadəçi adı seç. Tokeni yalnız n8n-in **Telegram API** credential sahəsinə yaz. Tokeni JSON-a, repoya və ekran şəklinə salma.

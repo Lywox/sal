@@ -1,6 +1,6 @@
 # Sınaq qeydləri
 
-- Telegram-Support.json n8n 2.50.9 redaktorunda **Export JSON** əmri ilə endirilib. Sonrakı lokal sınaqda iki HTTP node-un JSON ifadəsi düzəldilib. canvas.png həmin redaktorun tam ekran görüntüsüdür. Node parametrləri build.mjs ilə yaradılıb. Redaktora əlaqəsiz node-lar əlavə edilib və 29 bağlantı brauzer avtomatlaşdırması ilə ayrı-ayrılıqda çəkilib. Bu, tələbənin əl ilə qurduğunu təsdiqləmir.
+- Telegram-Support.json yenilənmiş təsnifat təlimatı ilə n8n 2.50.9 redaktorundan **Export JSON** əmri ilə yenidən endirilib. Parametrlər və 29 bağlantı əvvəlki yoxlanmış versiya ilə müqayisə edilib. İxracda credential yoxdur. canvas.png həmin redaktorun tam ekran görüntüsüdür. Node parametrləri build.mjs ilə yaradılıb. Redaktora əlaqəsiz node-lar əlavə edilib və 29 bağlantı brauzer avtomatlaşdırması ilə ayrı-ayrılıqda çəkilib. Bu, tələbənin əl ilə qurduğunu təsdiqləmir.
 - Lokal redaktor QuickJS ilə açılıb. İxracdakı bütün əlaqələr source.json ilə üst-üstə düşür. 24 node və 4 qeyd var. Qırmızı işarələr Telegram və PostgreSQL credential-ları seçilmədiyi üçün görünür.
 - `node test.mjs Telegram-Support.json` keçdi. Kod və HTTP sorğusunun gövdəsi ayrıca yoxlanılıb. Model və API xətaları sınaq məlumatları ilə yaradılıb.
 - PostgreSQL 17 konteynerində schema.sql və verify.sql uğurla işləyib. PGlite ilə ayrıca tarixçə, təkrar qeyd, limit və 60 saniyədən sonra limitin açılması yoxlanılıb.

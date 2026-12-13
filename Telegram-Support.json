@@ -8,7 +8,7 @@
         ],
         "additionalFields": {}
       },
-      "id": "e38fea9c-b3e6-4081-acc1-2043c87f2f51",
+      "id": "4b0782ef-eb72-4625-81bc-315b69ef98a1",
       "name": "Telegram",
       "type": "n8n-nodes-base.telegramTrigger",
       "typeVersion": 1.2,
@@ -16,13 +16,13 @@
         -1184,
         336
       ],
-      "webhookId": "b1372733-98af-40ef-9f24-da2a8f5bcd70"
+      "webhookId": "619b6820-fb5c-4122-8e6e-3272bf08c278"
     },
     {
       "parameters": {
         "jsCode": "const m=$json.message;\n if(!m?.chat || !m.from || m.from.is_bot) return [];\n const original=m.text??m.caption??'', text=original.trim();\n const lang=['az','ru'].includes(m.from.language_code?.split('-')[0])?m.from.language_code.split('-')[0]:'en';\n const route=text==='/history'?'history':/[\\p{L}\\p{N}]/u.test(text)?'classify':'empty';\n return [{json:{update:$json.update_id,chat:m.chat.id,user:m.from.id,username:m.from.username??m.from.first_name,\n time:new Date(m.date*1000).toISOString(),original,lang,route,admin:''}}];"
       },
-      "id": "0ff74379-2dcf-4a2e-bcc4-914c617ef106",
+      "id": "99a265e1-c8dc-45b2-98a4-0903e1e4f0ba",
       "name": "Input",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -39,7 +39,7 @@
           "queryReplacement": "={{ [JSON.stringify($json)] }}"
         }
       },
-      "id": "65d1ce1c-1bbf-43d5-af48-e693d48d2905",
+      "id": "d4115ccd-22cf-4beb-8a52-c6d7eed08766",
       "name": "Check access",
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.6,
@@ -53,7 +53,7 @@
       "parameters": {
         "jsCode": "const p=$json.data??{...$('Input').first().json,route:'offline'};\n return [{json:p}];"
       },
-      "id": "f3c306c5-f2cb-4a37-846a-5fcbe92e3a56",
+      "id": "3c55e1da-3954-4801-b43d-814ed83e5382",
       "name": "Request",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -120,7 +120,7 @@
           "fallbackOutput": "extra"
         }
       },
-      "id": "0bd1a98d-461e-46a7-9931-03ea0d948bbc",
+      "id": "49120892-eb65-4125-ae6c-ba1b877d15ff",
       "name": "Action",
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
@@ -140,7 +140,7 @@
           "timeout": 45000
         }
       },
-      "id": "74cefc99-6b31-4983-8ef4-42de5b327849",
+      "id": "27ae66d2-341d-424f-a42e-0a23533de56e",
       "name": "Gemma 4",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -155,7 +155,7 @@
       "parameters": {
         "jsCode": "const p={...$('Request').first().json,category:'fallback',reason:'invalid',decision:'retry'};\n if($json.error){p.reason='unavailable';p.decision='done'}\n else try{\n   const a=JSON.parse($json.message.content);\n   if(['az','en','ru'].includes(a.lang) && ['billing','technical','general','unknown'].includes(a.category)\n      && Number.isFinite(a.confidence) && a.confidence>=0 && a.confidence<=1){\n     p.lang=a.lang;p.decision='done';p.reason='unclear';\n     if(a.category!=='unknown' && a.confidence>=0.7){p.category=a.category;p.reason='ok'}\n   }\n }catch{}\n return [{json:p}];"
       },
-      "id": "20725719-a397-4669-a01c-af9a9830b7a4",
+      "id": "13deabf4-4d12-4cab-916a-740017e99a11",
       "name": "Validate",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -198,7 +198,7 @@
           "fallbackOutput": "extra"
         }
       },
-      "id": "a77614b0-41f2-49ec-b376-5c4dbfa9939a",
+      "id": "3a70bf82-8818-43fa-af3b-b85df410c762",
       "name": "Retry",
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
@@ -218,7 +218,7 @@
           "timeout": 45000
         }
       },
-      "id": "b627c4a7-e41b-424f-9fff-df674b3e6cc2",
+      "id": "a7f4e873-dc55-4f0c-8ad8-118b7bed10db",
       "name": "Strict prompt",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -233,7 +233,7 @@
       "parameters": {
         "jsCode": "const p={...$('Request').first().json,category:'fallback',reason:'invalid',decision:'retry'};\n if($json.error){p.reason='unavailable';p.decision='done'}\n else try{\n   const a=JSON.parse($json.message.content);\n   if(['az','en','ru'].includes(a.lang) && ['billing','technical','general','unknown'].includes(a.category)\n      && Number.isFinite(a.confidence) && a.confidence>=0 && a.confidence<=1){\n     p.lang=a.lang;p.decision='done';p.reason='unclear';\n     if(a.category!=='unknown' && a.confidence>=0.7){p.category=a.category;p.reason='ok'}\n   }\n }catch{}\n return [{json:p}];"
       },
-      "id": "8b318705-eddd-4c23-aa76-e6283483a218",
+      "id": "8a0e0a65-dd75-4a33-8adc-a828477c4dcd",
       "name": "Final check",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -246,7 +246,7 @@
       "parameters": {
         "jsCode": "return [{json:{...$json,category:'fallback',reason:$json.original.trim()?'unclear':'empty'}}]"
       },
-      "id": "18973485-a5c5-4afa-803d-0e13b4e14970",
+      "id": "f0e3619b-7774-40fa-852f-b3c1dd6413c8",
       "name": "No text",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -263,7 +263,7 @@
           "queryReplacement": "={{ [JSON.stringify($json)] }}"
         }
       },
-      "id": "34edf398-429c-4ffa-b2dd-35acc1f3916b",
+      "id": "1d4e1133-9bbd-4ef3-a708-78db30b20a3a",
       "name": "Save ticket",
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.6,
@@ -277,7 +277,7 @@
       "parameters": {
         "jsCode": "if($json.data===null)return [];\n return [{json:$json.data??{...$('Request').first().json,reason:'offline',category:'fallback'}}];"
       },
-      "id": "b3821aab-0038-4b24-9e44-9ee8630e1d27",
+      "id": "90b995b7-5066-4868-9a34-bd692bd5e086",
       "name": "Receipt",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -368,7 +368,7 @@
           "fallbackOutput": "extra"
         }
       },
-      "id": "7a111ee5-86c6-452b-b51c-164b89985754",
+      "id": "05e79caa-f12e-4e5b-b8ab-79861dee563f",
       "name": "Category",
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
@@ -384,7 +384,7 @@
           "timeout": 6000
         }
       },
-      "id": "e14aafd8-5d2e-4035-8e7d-0610e5ed74ec",
+      "id": "ea9881ba-7f29-4249-bc4f-e2f867e27b18",
       "name": "EUR to USD",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -399,7 +399,7 @@
       "parameters": {
         "jsCode": "const p=$('Receipt').first().json, usd=$json.rates?.USD;\n const rate=$json.base==='EUR' && Number.isFinite(usd) && usd>0 && /^\\d{4}-\\d\\d-\\d\\d$/.test($json.date)\n ? 'Frankfurter · '+$json.date+' · 1 EUR = '+usd+' USD':null;\n return [{json:{...p,rate,reply:'billing'}}];"
       },
-      "id": "bceed6fd-43e6-47af-ac8e-0d476d2c8e38",
+      "id": "3755eb42-5607-4ae3-9620-a58bb5220389",
       "name": "Billing",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -412,7 +412,7 @@
       "parameters": {
         "jsCode": "return [{json:{...$json,reply:'technical'}}]"
       },
-      "id": "f71fb7eb-5e36-445d-8a6e-9eff12b223aa",
+      "id": "3763c446-ec5d-40ac-ad94-99d2795ff0b3",
       "name": "Technical",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -425,7 +425,7 @@
       "parameters": {
         "jsCode": "return [{json:{...$json,reply:'general'}}]"
       },
-      "id": "392f6139-a7d4-4f11-96fc-0d5361a37b30",
+      "id": "38f6e50f-dd97-4b5e-bf61-6232f5efc00a",
       "name": "General",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -438,7 +438,7 @@
       "parameters": {
         "jsCode": "return [{json:{...$json,reply:$json.reason}}]"
       },
-      "id": "4d1574be-3a08-496c-b2a5-d8a56dc85a48",
+      "id": "7a36916e-ce69-41a1-8092-039bf4efae5f",
       "name": "Clarify",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -451,7 +451,7 @@
       "parameters": {
         "jsCode": "return [{json:{...$json,reply:$json.route}}]"
       },
-      "id": "e481954e-87bd-4059-89ac-e90855f87489",
+      "id": "c0f7dd0e-d649-4090-aee6-b8fbfdb6f167",
       "name": "Commands",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -464,7 +464,7 @@
       "parameters": {
         "jsCode": "const p=$json,i={az:0,en:1,ru:2}[p.lang]??1;\n const lines={\n billing:['Ödənişlə bağlı müraciətiniz qeydə alındı. Kart məlumatlarınızı göndərməyin.','Your billing request was recorded. Please keep your card details private.','Обращение по оплате зарегистрировано. Не отправляйте данные карты.'],\n technical:['Texniki problem qeydə alındı. Hansı xəta mesajını görürsünüz?','Technical issue recorded. What error message do you see?','Проблема зарегистрирована. Какую ошибку вы видите?'],\n general:['Sualınız qeydə alındı. Təşəkkür edirik!','Thanks, your question was recorded.','Спасибо, ваш вопрос зарегистрирован.'],\n empty:['Zəhmət olmasa, problemi mətnlə yazın.','Please describe the issue in text.','Опишите проблему текстом.'],\n unclear:['Zəhmət olmasa, bir problemi daha ətraflı təsvir edin.','Could you describe one issue in more detail?','Опишите одну проблему подробнее.'],\n unavailable:['Müraciət saxlanıldı. Avtomatik təsnifat hazırda işləmir.','Ticket saved. Automatic classification is temporarily unavailable.','Заявка сохранена. Классификация временно недоступна.'],\n offline:['Sistem əlçatan deyil. Bir az sonra yenidən cəhd edin.','Service unavailable. Please try again later.','Сервис недоступен. Попробуйте позже.'],\n limit:['Dəqiqədə 5 mesaj limiti var. Bir az gözləyin.','Limit of 5 messages per minute. Please wait.','Лимит 5 сообщений в минуту. Подождите.'],\n history:['Son müraciətlər','Recent tickets','Последние заявки'],\n none:['Müraciət yoxdur.','No tickets yet.','Заявок пока нет.'],\n fx:['Məzənnəni hazırda ala bilmədik.','Exchange rate currently unavailable.','Курс сейчас недоступен.']\n };\n let text=(p.id?'#'+p.id+' · ':'')+(lines[p.reply]??lines.unclear)[i];\n if(p.reply==='billing')text+='\\n'+(p.rate??lines.fx[i]);\n if(p.reply==='history')text+='\\n'+(p.history||lines.none[i]);\n return [{json:{chat:p.chat,text:text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}}];"
       },
-      "id": "65aba919-072c-4bf5-b6e3-1fa4641fee7c",
+      "id": "0b63d2e3-7b0b-410d-a247-1c2791ea451d",
       "name": "Localize",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -483,7 +483,7 @@
           "parse_mode": "HTML"
         }
       },
-      "id": "b03aea72-2ae2-45dd-8bdf-6b610bcc36be",
+      "id": "8c500890-6b12-4162-97a1-fae43d1aa4e0",
       "name": "Reply",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
@@ -494,14 +494,14 @@
       "retryOnFail": true,
       "maxTries": 2,
       "waitBetweenTries": 1500,
-      "webhookId": "7b5681b4-d903-4a8a-a76c-49fb0300ff53",
+      "webhookId": "ddd96ef4-413e-4504-b116-b82d0d1f324c",
       "onError": "continueRegularOutput"
     },
     {
       "parameters": {
         "jsCode": "return /^-?\\d+$/.test($json.admin)?[{json:$json}]:[]"
       },
-      "id": "f4456b30-5f95-4bb1-a350-8b4873dad043",
+      "id": "72f4ea31-9353-4fc4-b348-d9a6c7029a89",
       "name": "Admin enabled",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -520,7 +520,7 @@
           "parse_mode": "HTML"
         }
       },
-      "id": "61f78912-f01c-468f-9ee5-9ae6851452e6",
+      "id": "8812defe-4b2a-45ac-8f98-44fb22941cc0",
       "name": "Notify admin",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
@@ -531,7 +531,7 @@
       "retryOnFail": true,
       "maxTries": 2,
       "waitBetweenTries": 1500,
-      "webhookId": "eb91dda3-ca5d-470f-9f5d-9c3e7acac877",
+      "webhookId": "3554f8b4-05f6-40d4-9e3b-d4d08e9e646c",
       "onError": "continueRegularOutput"
     },
     {
@@ -541,7 +541,7 @@
         "width": 760,
         "color": 5
       },
-      "id": "52262086-fbb3-45ee-ad29-342af0e3c068",
+      "id": "9bb94bd5-c0f3-45ba-a03f-eb408b914829",
       "name": "Intake",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -557,7 +557,7 @@
         "width": 940,
         "color": 4
       },
-      "id": "b346c5f2-6d4b-4244-9401-d687208d5d61",
+      "id": "1d1aed19-b82b-482b-885e-6508d7590b9d",
       "name": "Inference",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -573,7 +573,7 @@
         "width": 560,
         "color": 6
       },
-      "id": "9f4fce1d-754d-4175-8628-d314d5b65c79",
+      "id": "56276076-41c1-4e7b-b4ad-24b6b73048f8",
       "name": "Storage",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -589,7 +589,7 @@
         "width": 880,
         "color": 3
       },
-      "id": "70d46e08-b89a-4c04-8aa2-2d01857dcfdb",
+      "id": "9c1e9379-2e16-4a83-b539-4f8a1dba9ea0",
       "name": "Delivery",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -896,11 +896,11 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "3aa9efba-ebb8-404a-b5dc-4018422c7a41",
+  "versionId": "11e05348-f417-4d67-ae52-c7f8bd537df3",
   "meta": {
     "instanceId": "3b0e347abf2c386c4231eea7860f456a4997687bd2bec01be24d9166a6de9a92"
   },
   "nodeGroups": [],
-  "id": "h4lL9qvAc5FZayJh",
+  "id": "2kvOWRIicyHIzhac",
   "tags": []
 }
