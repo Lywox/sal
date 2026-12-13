@@ -20,3 +20,4 @@
 - `/history` düzgün sıra ilə müraciətləri qaytardı. Bir dəqiqədə altıncı mesaj Gemma 4-ə getmədi və bilet yaratmadı. PostgreSQL sınaqları tarixçənin son beş müraciətini və istifadəçi/çat üzrə ayrılmasını da yoxladı.
 - Admin qolu sınaq nüsxəsində seçildi. Həqiqi admin çat ID-si qoşulmayıb. Daha böyük model müqayisəsi aparılmayıb.
 - Şagirdin şəxsən əl ilə qurması bu auditlə təsdiqlənmir. İxrac faylında credential saxlanılmır. Demo HTTPS keçidi müvəqqətidir.
+- Yayımlanmış Telegram Trigger üçün canlı ödəniş sınağı tamamlandı. “Kartımdan iki dəfə pul çıxılıb” mesajı `billing` kimi təsnif edildi, PostgreSQL-də `#29` yazıldı və Telegram ödəniş cavabını Frankfurter-in **2026-12-11** tarixi üçün **1 EUR = 1.082 USD** məzənnəsi ilə qəbul etdi. Ayrı canlı mesajlarda rusca ümumi cavab, `???` üçün aydınlaşdırma və `/history` cavabı da Telegram tərəfindən qəbul edildi.
