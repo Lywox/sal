@@ -1,0 +1,36 @@
+services:
+  n8n:
+    image: n8nio/n8n:2.50.9
+    ports: ["127.0.0.1:5678:5678"]
+    environment:
+      WEBHOOK_URL: ${WEBHOOK_URL:-http://localhost:5678/}
+      N8N_PROXY_HOPS: 1
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+      EXECUTIONS_DATA_SAVE_ON_SUCCESS: none
+      GENERIC_TIMEZONE: Asia/Baku
+    volumes: ["editor:/home/node/.n8n"]
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: support
+      POSTGRES_DB: support
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    volumes:
+      - data:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/setup.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U support -d support"]
+      interval: 5s
+      retries: 15
+  ollama:
+    image: ollama/ollama:latest
+    volumes: ["models:/root/.ollama"]
+volumes:
+  data:
+  models:
+  editor:
