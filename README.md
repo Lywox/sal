@@ -4,9 +4,9 @@ Bot müraciəti PostgreSQL-də saxlayır, sonra cavab verir. Məsələn, “Kart
 
 [n8n workflow JSON](Telegram-Support.json) · [Sınaq nəticələri](CHECKS.md) · [PostgreSQL sxemi](schema.sql)
 
-![Telegram dəstək botunun bütün qolları](canvas.png)
+![Yayımlanmış Telegram workflow-unun tam görünüşü](canvas-live.png)
 
-**Cari vəziyyət** — Workflow aktiv deyil. Lokal n8n sınağında Gemma 4, PostgreSQL və Frankfurter ardıcıl işləyib. Telegram tokeni n8n-də yoxlanıb. Telegram-dan canlı sınaq üçün ümumi girişli HTTPS webhook qurulmalıdır. GitHub layihə fayllarını saxlayır. Botun işləməsi üçün Docker xidmətləri və tunel açıq qalmalıdır.
+**Demo vəziyyəti** — Telegram Trigger yayımlanıb və Telegram müvəqqəti HTTPS webhook-u qeydiyyata alıb. Gemma 4, PostgreSQL və Frankfurter yerli n8n sınağında ardıcıl işləyib. Botun işləməsi üçün n8n, Ollama, PostgreSQL və tunel açıq qalmalıdır. Öz quraşdırmanda aşağıdakı addımları izlə.
 
 ## Lokal quraşdırma
 
