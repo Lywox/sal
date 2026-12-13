@@ -11,3 +11,12 @@
 - Gemma 4 düzgün olaraq Azərbaycan dilində tətbiq xətasını `technical`, rus dilində iş saatı sualını `general` kimi tanıdı. İlk model sınağında `???` səhvən `general` oldu. Giriş yoxlaması boş və yalnız durğu işarəsi olan mətnləri modelə göndərmədən aydınlaşdırma qoluna yönəldir. n8n-in təkrar sınağında `???` üçün `#8` müraciəti yaradıldı və əlavə məlumatı xahiş edən cavab hazırlandı.
 - Telegram-dan gələn ayrıca mesaj yayımlanmış Telegram Trigger-ə HTTPS webhook ilə çatdı. n8n mesajı `general` kimi təsnif etdi, PostgreSQL-də `#11` biletini yaratdı və Telegram API cavabı uğurla qəbul etdi. Ödəniş qolu və məzənnəli cavab ayrıca lokal n8n sınağında yoxlanılıb.
 - Canlı sınaqda Azərbaycan dilində ödəniş müraciəti yanlışlıqla `general` kimi təsnif edilmişdi. Modelin təlimatında kartdan ikiqat çıxarış nümunələri və ödəniş xətasının kateqoriyası dəqiqləşdirildi. Eyni mətn təkrar Ollama sınağında `billing` və `az` qaytardı. Düzəliş olan workflow versiyası n8n-də yayımlandı.
+
+## Tələblərin son yoxlanışı
+
+- Aktiv Telegram Trigger versiyası, HTTPS tunelinin cavabı və əvvəllər webhook ilə qəbul edilmiş canlı Telegram mesajı təsdiqləndi. Canlı `#11` icrasında PostgreSQL yazısı və Telegram API-nin cavab göndərişini qəbul etməsi yoxlanıldı.
+- Eyni workflow-un ayrıca n8n nüsxəsində 11 sınaq keçdi. Ödəniş, texniki və ümumi sorğular real lokal Gemma 4 ilə təsnif edildi. Ödəniş qolu Frankfurter-ə real sorğu göndərdi. Sınaq nüsxəsi Telegram-a mesaj göndərmədən cavab mətnini yoxladı.
+- Ayrı sınaqlar boş və yalnız durğu işarələrindən ibarət mesajları, naməlum kateqoriyanı, aşağı etibar balını, səhv kateqoriyadan sonra təkrar sorğunu, iki düzgün olmayan JSON cavabını, Ollama bağlantısı kəsilən halı və məzənnə API bağlantısı kəsilən halı yoxladı.
+- `/history` düzgün sıra ilə müraciətləri qaytardı. Bir dəqiqədə altıncı mesaj Gemma 4-ə getmədi və bilet yaratmadı. PostgreSQL sınaqları tarixçənin son beş müraciətini və istifadəçi/çat üzrə ayrılmasını da yoxladı.
+- Admin qolu sınaq nüsxəsində seçildi. Həqiqi admin çat ID-si qoşulmayıb. Daha böyük model müqayisəsi aparılmayıb.
+- Şagirdin şəxsən əl ilə qurması bu auditlə təsdiqlənmir. İxrac faylında credential saxlanılmır. Demo HTTPS keçidi müvəqqətidir.
