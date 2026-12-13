@@ -27,7 +27,7 @@ code('Input',200,300,()=>{
  if(!m?.chat || !m.from || m.from.is_bot) return [];
  const original=m.text??m.caption??'', text=original.trim();
  const lang=['az','ru'].includes(m.from.language_code?.split('-')[0])?m.from.language_code.split('-')[0]:'en';
- const route=text==='/history'?'history':text?'classify':'empty';
+ const route=text==='/history'?'history':/[\p{L}\p{N}]/u.test(text)?'classify':'empty';
  return [{json:{update:$json.update_id,chat:m.chat.id,user:m.from.id,username:m.from.username??m.from.first_name,
  time:new Date(m.date*1000).toISOString(),original,lang,route,admin:''}}];
 });
@@ -43,7 +43,7 @@ function model(name,x,y,retry){
  const body={model:'gemma4',stream:false,think:false,options:{temperature:0,num_predict:100},
  format:{type:'object',required:['category','lang','confidence'],properties:{category:{type:'string',enum:labels},lang:{type:'string',enum:['az','en','ru']},confidence:{type:'number',minimum:0,maximum:1}}},
  messages:[{role:'system',content:system},{role:'user',content:'__INPUT__'}]};
- node(name,'httpRequest',4.2,x,y,{method:'POST',url:'http://ollama:11434/api/chat',sendBody:true,specifyBody:'json',jsonBody:'={{ '+JSON.stringify(body).replace('"__INPUT__"',"$('Request').first().json.original")+' }}',options:{timeout:45000}},{onError:'continueRegularOutput',alwaysOutputData:true});
+ node(name,'httpRequest',4.2,x,y,{method:'POST',url:'http://ollama:11434/api/chat',sendBody:true,specifyBody:'json',jsonBody:'={{ ('+JSON.stringify(body, null, 2).replace('"__INPUT__"',"$('Request').first().json.original")+') }}',options:{timeout:45000}},{onError:'continueRegularOutput',alwaysOutputData:true});
 }
 model('Gemma 4',1020,40,false);
 function parse(){
@@ -63,7 +63,7 @@ code('Validate',1220,40,parse);
 route('Retry',1420,40,'decision',['retry']);
 model('Strict prompt',1620,-160,true);
 code('Final check',1820,-160,parse);
-code('No text',1640,320,()=>{return [{json:{...$json,category:'fallback',reason:'empty'}}]});
+code('No text',1640,320,()=>{return [{json:{...$json,category:'fallback',reason:$json.original.trim()?'unclear':'empty'}}]});
 db('Save ticket',2040,120,'record_ticket');
 code('Receipt',2240,120,()=>{
  if($json.data===null)return [];

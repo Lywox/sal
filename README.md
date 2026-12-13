@@ -6,7 +6,7 @@ Bot müraciəti PostgreSQL-də saxlayır, sonra cavab verir. Məsələn, “Kart
 
 ![Telegram dəstək botunun bütün qolları](canvas.png)
 
-**Cari vəziyyət** — Workflow aktiv deyil. PostgreSQL və kod testləri keçib. Canlı sınaq üçün Telegram tokeni, PostgreSQL bağlantısı, HTTPS webhook və lokal Gemma 4 lazımdır. GitHub layihə fayllarını saxlayır. Botun işləməsi üçün Docker xidmətləri və tunel açıq qalmalıdır.
+**Cari vəziyyət** — Workflow aktiv deyil. Lokal n8n sınağında Gemma 4, PostgreSQL və Frankfurter ardıcıl işləyib. Telegram tokeni n8n-də yoxlanıb. Telegram-dan canlı sınaq üçün ümumi girişli HTTPS webhook qurulmalıdır. GitHub layihə fayllarını saxlayır. Botun işləməsi üçün Docker xidmətləri və tunel açıq qalmalıdır.
 
 ## Lokal quraşdırma
 

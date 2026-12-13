@@ -14,7 +14,7 @@ samples = [
 ]
 workflow=json.load(open('source.json'))
 expr=next(n for n in workflow['nodes'] if n['name']=='Gemma 4')['parameters']['jsonBody']
-body=json.loads(expr[3:-2].replace("$('Request').first().json.original",'""'))
+body=json.loads(expr[3:-2].strip()[1:-1].replace("$('Request').first().json.original",'""'))
 client="""let data=''; for await (const chunk of process.stdin)data+=chunk;
 const r=await fetch('http://ollama:11434/api/chat',{method:'POST',body:data,headers:{'content-type':'application/json'},signal:AbortSignal.timeout(180000)});
 console.log(await r.text());"""

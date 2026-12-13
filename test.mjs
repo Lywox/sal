@@ -18,6 +18,10 @@ function run(n,p){
 }
 const p=run('Input',{update_id:1,message:{date:100,chat:{id:2},from:{id:3,language_code:'az'},text:'  test  '}});
 assert.equal(p.original,'  test  ');
+const punctuation=run('Input',{update_id:2,message:{date:100,chat:{id:2},from:{id:3,language_code:'az'},text:'???'}});
+assert.equal(punctuation.route,'empty');
+assert.equal(run('No text',punctuation).reason,'unclear');
+
 run('Request',{data:p});
 for(const n of ['Gemma 4','Strict prompt']){
  const body=Function('$','return ('+find(n).parameters.jsonBody.slice(3,-2)+')')(k=>({first:()=>({json:ctx[k]})}));
@@ -31,7 +35,7 @@ for(const [category,lang,confidence,expected] of [['technical','az',.8,'technica
 assert.equal(run('Validate',{message:{content:'not json'}}).decision,'retry');
 assert.equal(run('Final check',{}).category,'fallback');
 assert.equal(run('Validate',{error:'timeout'}).reason,'unavailable');
-assert.equal(run('No text',p).reason,'empty');
+assert.equal(run('No text',{...p,original:''}).reason,'empty');
 assert.equal(run('Receipt',{data:null}),undefined);
 assert.equal(run('Receipt',{error:'db'}).reason,'offline');
 run('Receipt',{data:{...p,id:42}});
