@@ -1,0 +1,26 @@
+name: Support workflow checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: support
+          POSTGRES_PASSWORD: ephemeral_ci
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node test.mjs Telegram-Support.json
+      - run: psql -h localhost -U postgres -d support -v ON_ERROR_STOP=1 -f schema.sql -f verify.sql
+        env:
+          PGPASSWORD: ephemeral_ci
